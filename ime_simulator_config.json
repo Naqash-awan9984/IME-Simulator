@@ -1,0 +1,12 @@
+{
+  "port": 9012,
+  "download_batch_size": 100,
+  "max_non_empty_download_calls": 1,
+  "download_delay_ms": 0,
+  "status_delay_ms": 0,
+  "confirm_api_failed": false,
+  "log_dir": "logs",
+  "token_signing_key": "",
+  "last_order_no": "MY12000100650",
+  "last_pin_no": "95500001120"
+}

@@ -1,0 +1,429 @@
+{
+  "info": {
+    "name": "IME Simulator",
+    "_postman_id": "ime-simulator-collection-v1",
+    "description": "Postman collection for the IME Payout Simulator API.\n\nBase URL: http://127.0.0.1:9012\n\n**Workflow:**\n1. Call **Get Token** to obtain an access token.\n2. Call **Download Orders** to retrieve pending payout orders.\n3. Call **Update Order Status** to update the status of a downloaded order.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:9012",
+      "type": "string"
+    },
+    {
+      "key": "access_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "agent_id",
+      "value": "70522211",
+      "type": "string"
+    },
+    {
+      "key": "subscription_key",
+      "value": "8df13df1d94a41cbb470c54540e1fffd",
+      "type": "string"
+    },
+    {
+      "key": "client_secret",
+      "value": "Jk@1f!T6c8*2k)",
+      "type": "string"
+    },
+    {
+      "key": "last_order_no",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1 - Authentication",
+      "item": [
+        {
+          "name": "Get Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.access_token) {",
+                  "    pm.collectionVariables.set('access_token', json.access_token);",
+                  "    console.log('Token saved:', json.access_token.substring(0, 20) + '...');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Ocp-Apim-Subscription-Key",
+                "value": "{{subscription_key}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/x-www-form-urlencoded",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "client_credentials",
+                  "type": "text"
+                },
+                {
+                  "key": "client_id",
+                  "value": "{{agent_id}}",
+                  "type": "text"
+                },
+                {
+                  "key": "client_Secret",
+                  "value": "{{client_secret}}",
+                  "type": "text"
+                },
+                {
+                  "key": "operational_Country",
+                  "value": "PK",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/Authentication/oauth2/token",
+              "host": ["{{base_url}}"],
+              "path": ["Authentication", "oauth2", "token"]
+            },
+            "description": "Obtains a Bearer access token using client credentials. The token is automatically saved to the `access_token` collection variable by the test script."
+          },
+          "response": [
+            {
+              "name": "200 OK - Token issued",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"access_token\": \"<jwt>\",\n  \"token_type\": \"Bearer\",\n  \"expires_in\": 36000,\n  \"refresh_token\": \"<jwt>\"\n}"
+            },
+            {
+              "name": "400 Bad Request - Validation error",
+              "status": "Bad Request",
+              "code": 400,
+              "body": "{\n  \"Errors\": [\n    { \"Code\": \"VALIDATION_ERROR\", \"Description\": \"client_Secret must equal Jk@1f!T6c8*2k).\", \"Field\": \"client_Secret\" }\n  ],\n  \"Response\": null\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2 - Orders",
+      "item": [
+        {
+          "name": "Download Orders",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.Response && json.Response.Order) {",
+                  "    const order = Array.isArray(json.Response.Order)",
+                  "        ? json.Response.Order[0]",
+                  "        : json.Response.Order;",
+                  "    if (order && order.Transaction) {",
+                  "        pm.collectionVariables.set('last_order_no', order.Transaction.OrderNo);",
+                  "        console.log('Last order saved:', order.Transaction.OrderNo);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [
+              {
+                "key": "Ocp-Apim-Subscription-Key",
+                "value": "{{subscription_key}}",
+                "type": "text"
+              },
+              {
+                "key": "ime-CallerCorrelationId",
+                "value": "postman-test-001",
+                "type": "text"
+              },
+              {
+                "key": "ime-CallDateTimeLocal",
+                "value": "20260424120000",
+                "type": "text",
+                "description": "Format: YYYYMMDDHHmmss"
+              },
+              {
+                "key": "ime-AgentId",
+                "value": "{{agent_id}}",
+                "type": "text"
+              },
+              {
+                "key": "ime-ApiVersion",
+                "value": "v1",
+                "type": "text"
+              },
+              {
+                "key": "RequestType",
+                "value": "OrdersForDownload",
+                "type": "text",
+                "description": "Optional. Must be OrdersForDownload when provided."
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/PayOrders/Orders/Downloadable",
+              "host": ["{{base_url}}"],
+              "path": ["PayOrders", "Orders", "Downloadable"]
+            },
+            "description": "Downloads a batch of pending payout orders. The simulator cycles through batches — successive calls return orders up to the configured batch size, with every Nth call returning an empty list.\n\nThe first downloaded order number is auto-saved to `last_order_no` by the test script."
+          },
+          "response": [
+            {
+              "name": "200 OK - Orders returned",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"Errors\": null,\n  \"Response\": {\n    \"Order\": [\n      {\n        \"Transaction\": {\n          \"OrderNo\": \"MV12100000001\",\n          \"PIN\": \"12000000001\",\n          \"OrderStatus\": \"Posted\",\n          \"DeliveryMethod\": \"2\"\n        }\n      }\n    ]\n  }\n}"
+            },
+            {
+              "name": "200 OK - No orders available",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"Errors\": null,\n  \"Response\": {\n    \"Order\": []\n  }\n}"
+            },
+            {
+              "name": "401 Unauthorized - Invalid token",
+              "status": "Unauthorized",
+              "code": 401,
+              "body": "{\n  \"Errors\": [\n    { \"Code\": \"UNAUTHORIZED\", \"Description\": \"Access token is invalid.\", \"Field\": \"Authorization\" }\n  ],\n  \"Response\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Order Status - RECEIVED",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Ocp-Apim-Subscription-Key",
+                "value": "{{subscription_key}}",
+                "type": "text"
+              },
+              {
+                "key": "ime-CallerCorrelationId",
+                "value": "postman-test-002",
+                "type": "text"
+              },
+              {
+                "key": "ime-CallDateTimeLocal",
+                "value": "20260424120001",
+                "type": "text"
+              },
+              {
+                "key": "ime-AgentId",
+                "value": "{{agent_id}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PCOrderNo\": \"{{last_order_no}}\",\n  \"SCOrderNo\": \"{{last_order_no}}\",\n  \"OrderStatus\": \"RECEIVED\",\n  \"StatusDate\": \"20260424\",\n  \"StatusTime\": \"120001\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/PayOrders/Orders/Downloadable/Status",
+              "host": ["{{base_url}}"],
+              "path": ["PayOrders", "Orders", "Downloadable", "Status"]
+            },
+            "description": "Updates the order status to RECEIVED (funds received at paying branch)."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Order Status - PAID",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Ocp-Apim-Subscription-Key",
+                "value": "{{subscription_key}}",
+                "type": "text"
+              },
+              {
+                "key": "ime-CallerCorrelationId",
+                "value": "postman-test-003",
+                "type": "text"
+              },
+              {
+                "key": "ime-CallDateTimeLocal",
+                "value": "20260424120002",
+                "type": "text"
+              },
+              {
+                "key": "ime-AgentId",
+                "value": "{{agent_id}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PCOrderNo\": \"{{last_order_no}}\",\n  \"SCOrderNo\": \"{{last_order_no}}\",\n  \"OrderStatus\": \"PAID\",\n  \"StatusDate\": \"20260424\",\n  \"StatusTime\": \"120002\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/PayOrders/Orders/Downloadable/Status",
+              "host": ["{{base_url}}"],
+              "path": ["PayOrders", "Orders", "Downloadable", "Status"]
+            },
+            "description": "Updates the order status to PAID (order successfully paid to beneficiary)."
+          },
+          "response": [
+            {
+              "name": "200 OK - Status updated",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"Errors\": null,\n  \"Response\": {\n    \"NotificationCode\": \"1000\",\n    \"NotificationDesc\": \"Success\",\n    \"Order\": {\n      \"PCOrderNo\": \"MV12100000001\",\n      \"SCOrderNo\": \"MV12100000001\",\n      \"OrderStatus\": \"PAID\"\n    }\n  }\n}"
+            },
+            {
+              "name": "409 Conflict - Invalid transition",
+              "status": "Conflict",
+              "code": 409,
+              "body": "{\n  \"Errors\": [\n    {\n      \"Code\": \"INVALID_STATUS_TRANSITION\",\n      \"Description\": \"Cannot move order from PAID to RECEIVED.\",\n      \"Field\": \"OrderStatus\"\n    }\n  ],\n  \"Response\": null\n}"
+            },
+            {
+              "name": "404 Not Found - Order not found",
+              "status": "Not Found",
+              "code": 404,
+              "body": "{\n  \"Errors\": [\n    {\n      \"Code\": \"ORDER_NOT_FOUND\",\n      \"Description\": \"PCOrderNo was not found.\",\n      \"Field\": \"PCOrderNo\"\n    }\n  ],\n  \"Response\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Order Status - REJECTED",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Ocp-Apim-Subscription-Key",
+                "value": "{{subscription_key}}",
+                "type": "text"
+              },
+              {
+                "key": "ime-CallerCorrelationId",
+                "value": "postman-test-004",
+                "type": "text"
+              },
+              {
+                "key": "ime-CallDateTimeLocal",
+                "value": "20260424120003",
+                "type": "text"
+              },
+              {
+                "key": "ime-AgentId",
+                "value": "{{agent_id}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PCOrderNo\": \"{{last_order_no}}\",\n  \"SCOrderNo\": \"{{last_order_no}}\",\n  \"OrderStatus\": \"REJECTED\",\n  \"StatusDate\": \"20260424\",\n  \"StatusTime\": \"120003\",\n  \"RejectCode\": \"1017\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/PayOrders/Orders/Downloadable/Status",
+              "host": ["{{base_url}}"],
+              "path": ["PayOrders", "Orders", "Downloadable", "Status"]
+            },
+            "description": "Rejects an order. A `RejectCode` is required.\n\nSupported reject codes:\n- `1007` Possible duplicate or recent transaction detected.\n- `1008` Test transaction.\n- `1011` Funding failed and was reverted.\n- `1012` Funding failed and was rejected.\n- `1014` Funding failed due to potential fraud.\n- `1017` Beneficiary account is incorrect or cannot be located.\n- `1018` Amount exceeds the maximum authorized amount.\n- `1020` Beneficiary account is closed, inactive, or blocked.\n- `1021` Currency is not supported or does not match the payout route.\n- `1028` Transfer amount does not match route requirements.\n- `1033` Beneficiary has not validated the account.\n- `1051` Beneficiary account maximum balance has been reached.\n- `1052` Beneficiary account wallet balance limit has been reached."
+          },
+          "response": [
+            {
+              "name": "200 OK - Order rejected",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"Errors\": null,\n  \"Response\": {\n    \"NotificationCode\": \"1000\",\n    \"NotificationDesc\": \"Success\",\n    \"Order\": {\n      \"PCOrderNo\": \"MV12100000001\",\n      \"SCOrderNo\": \"MV12100000001\",\n      \"OrderStatus\": \"REJECTED\",\n      \"RejectCode\": \"1017\",\n      \"RejectDescription\": \"Beneficiary account is incorrect or cannot be located.\"\n    }\n  }\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

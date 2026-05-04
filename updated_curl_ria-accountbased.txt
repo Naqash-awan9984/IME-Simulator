@@ -1,0 +1,825 @@
+curls for RIA:
+
+ria-AgentId: 48304311
+
+auth
+
+curl --location 'https://mt-staging.dandelionpayments.com/Authentication/oauth2/token' \
+--header 'Ocp-Apim-Subscription-Key: 138287a95f794818b7e72a1aad3622b3' \
+--header 'Accept-Language: en-US' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--data-urlencode 'grant_type=client_credentials' \
+--data-urlencode 'client_id=48304311' \
+--data-urlencode 'client_Secret=PUtpEOA9r90b' \
+--data-urlencode 'operational_Country=PK'
+
+{
+    "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6IkJhbmtpc2xhbWkgUGFraXN0YW4gTGltaXRlZCAiLCJGdWxsTmFtZSI6IkJhbmtpc2xhbWkgUGFraXN0YW4gTGltaXRlZCAiLCJVc2VySWQiOiI0ODMwNDMxMSIsIkFnZW50SWQiOiI0ODMwNDMxMSIsIkNvdW50cnlDb2RlIjoiUEsiLCJUeXBlIjoiQWNjZXNzIiwibmJmIjoxNzc1NTU2MTE4LCJleHAiOjE3NzU1NTk3MTgsImlhdCI6MTc3NTU1NjExOCwiaXNzIjoiaHR0cDovL2RldmNvcmVhcGkucmlhZGV2LmxvY2FsL0F1dGgifQ.4e1LwRPwsM8X4CuS0PjCdYDgDygDPW9DnC6XY3oPYC4",
+    "token_type": "Bearer",
+    "expires_in": 3600,
+    "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6IkJhbmtpc2xhbWkgUGFraXN0YW4gTGltaXRlZCAiLCJGdWxsTmFtZSI6IkJhbmtpc2xhbWkgUGFraXN0YW4gTGltaXRlZCAiLCJVc2VySWQiOiI0ODMwNDMxMSIsIkFnZW50SWQiOiI0ODMwNDMxMSIsIkNvdW50cnlDb2RlIjoiUEsiLCJUeXBlIjoiUmVmcmVzaCIsIm5iZiI6MTc3NTU1NjExOCwiZXhwIjoxNzc1NTk5MzE4LCJpYXQiOjE3NzU1NTYxMTgsImlzcyI6Imh0dHA6Ly9kZXZjb3JlYXBpLnJpYWRldi5sb2NhbC9BdXRoIn0.i6MRX_7Oymq93dQCEDzMo2aGZdQwrsT9zMckqXzf0-g"
+}
+
+
+downloadable
+
+curl --location 'https://mt-staging.dandelionpayments.com/PayOrders/Orders/Downloadable' \
+--header 'x-correlation-id: 351f7184-16e4-4aca-a678-f6e623f762e4' \
+--header 'x-fapi-financial-id: PK28X9' \
+--header 'x-idempotency-key: 0053c524-c105-4441-aa60-38ef0261fd06' \
+--header 'Ocp-Apim-Subscription-Key: 8df13df1d94a41cbb470c54540e1fffd' \
+--header 'ria-CallerCorrelationId: 123406789' \
+--header 'Accept-Language: en-US' \
+--header 'Host: mt-staging.dandelionpayments.com' \
+--header 'ria-CallDateTimeLocal: 20251010170505' \
+--header 'ria-AgentId: 48304311' \
+--header 'ria-CallerDeviceType: Computer' \
+--header 'ria-ApiVersion: v1' \
+--header 'Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6IkJhbmtpc2xhbWkgUGFraXN0YW4gTGltaXRlZCAiLCJGdWxsTmFtZSI6IkJhbmtpc2xhbWkgUGFraXN0YW4gTGltaXRlZCAiLCJVc2VySWQiOiI0ODMwNDMxMSIsIkFnZW50SWQiOiI0ODMwNDMxMSIsIkNvdW50cnlDb2RlIjoiUEsiLCJUeXBlIjoiQWNjZXNzIiwibmJmIjoxNzc1NTU2MTE4LCJleHAiOjE3NzU1NTk3MTgsImlhdCI6MTc3NTU1NjExOCwiaXNzIjoiaHR0cDovL2RldmNvcmVhcGkucmlhZGV2LmxvY2FsL0F1dGgifQ.4e1LwRPwsM8X4CuS0PjCdYDgDygDPW9DnC6XY3oPYC4' \
+--header 'RequestType: OrdersForDownload'
+
+
+
+{
+    "Errors": null,
+    "Response": {
+        "Order": [
+            {
+                "Ria": {
+                    "ProductID": "111",
+                    "ProductItemID": null
+                },
+                "Transaction": {
+                    "OrderStatus": "Posted",
+                    "OrderDate": "20260303",
+                    "OrderTime": "205219",
+                    "OrderNo": "MV12116604655",
+                    "PIN": "12040292667",
+                    "CountryFrom": "MV",
+                    "CountryTo": "PK",
+                    "DeliveryMethod": "2",
+                    "TransferReasonID": null,
+                    "TransferReason": null,
+                    "PaymentReferenceNumber": null,
+                    "CustPaymentMethodID": "10",
+                    "CustPaymentMethod": "Cash"
+                },
+                "Quotation": {
+                    "PaymentCurrency": "PKR",
+                    "PaymentAmount": "275.75",
+                    "CommissionCurrency": "PKR",
+                    "CommissionAmount": "100.00",
+                    "CustChargeCurrency": "USD",
+                    "CustChargeAmount": "10.00",
+                    "BeneCurrency": "PKR",
+                    "BeneAmount": "275.75"
+                },
+                "Customer": {
+                    "RiaInformation": {
+                        "CustID": "113507320",
+                        "CustTypeID": "10"
+                    },
+                    "PersonalInformation": {
+                        "CustFirstName": "Grace",
+                        "CustMiddleName": null,
+                        "CustLastName": "Ng",
+                        "CustLastName2": null,
+                        "CustCountryOfBirth": null,
+                        "CustNationality": "AT",
+                        "CustDateOfBirth": "19890209",
+                        "CustOccupation": null,
+                        "CustSourceOfFunds": null,
+                        "CustBeneRelationshipID": "14236",
+                        "CustBeneRelationship": "Other"
+                    },
+                    "IdentityDocument": {
+                        "CustID1Type": "Passport",
+                        "CustID1No": "23456788",
+                        "CustID1IssuedBy": "MV",
+                        "CustID1IssuedByState": null,
+                        "CustID1IssuedByCountry": "MV",
+                        "CustID1IssuedDate": "20160211",
+                        "CustID1ExpirationDate": "20290216"
+                    }
+                },
+                "SendingPartner": {
+                    "SendingCorrespBranchNo": "001",
+                    "SendingCorrespID": "99417711",
+                    "SendingCorrespName": "NBL Money Transfer (Maldives) Private Limited",
+                    "SendingCorrespSequenceID": "1758"
+                },
+                "Beneficiary": {
+                    "RiaInformation": {
+                        "RiaBeneID": "75823756",
+                        "BeneTypeID": "10",
+                        "BeneQuestion": null,
+                        "BeneAnswer": null
+                    },
+                    "PersonalInformation": {
+                        "BeneFirstName": "Prasert",
+                        "BeneMiddleName": null,
+                        "BeneLastName": "Wongchai",
+                        "BeneLastName2": null,
+                        "BeneNationality": null,
+                        "BeneDateOfBirth": null,
+                        "BeneFatherName": null,
+                        "BeneMotherName": null
+                    },
+                    "IdentityDocument": {
+                        "BeneIDNo": null,
+                        "BeneIDType": null
+                    },
+                    "Residence": {
+                        "BeneAddress": null,
+                        "BeneCity": "Sam",
+                        "BeneState": "14",
+                        "BeneZipCode": null,
+                        "BeneCountry": "BT"
+                    },
+                    "BankAccount": {
+                        "BankAccountCountry": "PK",
+                        "BankAccountType": null,
+                        "BankAccountNo": "PK84MEZN0099460104561773",
+                        "Valuetype": "Same Day",
+                        "BankRoutingCode": null,
+                        "BankRoutingType": null,
+                        "BIC_SWIFT": null,
+                        "UnitaryType": "IBAN"
+                    }
+                },
+                "PayoutPartner": {
+                    "PayingCorrespName": "Bank Deposit to Bankislami",
+                    "PayingCorrespSequenceID": "113",
+                    "PayingCorrespID": "48304311",
+                    "PayingCorrespLocID": "000",
+                    "BankDeposit": {
+                        "BankID": "36211",
+                        "BankCode": null,
+                        "BankName": "BANKISLAMI PAKISTAN",
+                        "BankBranchName": null,
+                        "BankBranchNo": null,
+                        "BankBranchCity": null,
+                        "BankBranchAddress": null
+                    },
+                    "PaymentInstruction": null
+                }
+            },
+            {
+                "Ria": {
+                    "ProductID": "111",
+                    "ProductItemID": null
+                },
+                "Transaction": {
+                    "OrderStatus": "Posted",
+                    "OrderDate": "20260303",
+                    "OrderTime": "222407",
+                    "OrderNo": "MV12116610555",
+                    "PIN": "12050707700",
+                    "CountryFrom": "MV",
+                    "CountryTo": "PK",
+                    "DeliveryMethod": "2",
+                    "TransferReasonID": null,
+                    "TransferReason": null,
+                    "PaymentReferenceNumber": null,
+                    "CustPaymentMethodID": "10",
+                    "CustPaymentMethod": "Cash"
+                },
+                "Quotation": {
+                    "PaymentCurrency": "PKR",
+                    "PaymentAmount": "551.51",
+                    "CommissionCurrency": "PKR",
+                    "CommissionAmount": "100.00",
+                    "CustChargeCurrency": "USD",
+                    "CustChargeAmount": "5.00",
+                    "BeneCurrency": "PKR",
+                    "BeneAmount": "551.51"
+                },
+                "Customer": {
+                    "RiaInformation": {
+                        "CustID": "78773320",
+                        "CustTypeID": "10"
+                    },
+                    "PersonalInformation": {
+                        "CustFirstName": "Home",
+                        "CustMiddleName": null,
+                        "CustLastName": "US",
+                        "CustLastName2": null,
+                        "CustCountryOfBirth": null,
+                        "CustNationality": "MV",
+                        "CustDateOfBirth": "19910323",
+                        "CustOccupation": null,
+                        "CustSourceOfFunds": null,
+                        "CustBeneRelationship": null
+                    },
+                    "IdentityDocument": {
+                        "CustID1Type": "Driving License",
+                        "CustID1No": "142124241",
+                        "CustID1IssuedBy": "TH",
+                        "CustID1IssuedByState": null,
+                        "CustID1IssuedByCountry": "TH",
+                        "CustID1IssuedDate": "20260101",
+                        "CustID1ExpirationDate": "20270101"
+                    }
+                },
+                "SendingPartner": {
+                    "SendingCorrespBranchNo": "001",
+                    "SendingCorrespID": "99417711",
+                    "SendingCorrespName": "NBL Money Transfer (Maldives) Private Limited",
+                    "SendingCorrespSequenceID": "1759"
+                },
+                "Beneficiary": {
+                    "RiaInformation": {
+                        "RiaBeneID": "75834756",
+                        "BeneTypeID": "10",
+                        "BeneQuestion": null,
+                        "BeneAnswer": null
+                    },
+                    "PersonalInformation": {
+                        "BeneFirstName": "Sabbir",
+                        "BeneMiddleName": "Ahmed",
+                        "BeneLastName": "Akkhar",
+                        "BeneLastName2": null,
+                        "BeneNationality": null,
+                        "BeneDateOfBirth": null,
+                        "BeneFatherName": null,
+                        "BeneMotherName": null
+                    },
+                    "IdentityDocument": {
+                        "BeneIDNo": null,
+                        "BeneIDType": null
+                    },
+                    "Residence": {
+                        "BeneAddress": null,
+                        "BeneCity": "Bazar",
+                        "BeneState": "JK",
+                        "BeneZipCode": null,
+                        "BeneCountry": "PK"
+                    },
+                    "BankAccount": {
+                        "BankAccountCountry": "PK",
+                        "BankAccountType": null,
+                        "BankAccountNo": "PK65ABPA0020000011005334",
+                        "Valuetype": "Same Day",
+                        "BankRoutingCode": null,
+                        "BankRoutingType": null,
+                        "BIC_SWIFT": null,
+                        "UnitaryType": "IBAN"
+                    }
+                },
+                "PayoutPartner": {
+                    "PayingCorrespName": "Bank Deposit to Bankislami",
+                    "PayingCorrespSequenceID": "114",
+                    "PayingCorrespID": "48304311",
+                    "PayingCorrespLocID": "000",
+                    "BankDeposit": {
+                        "BankID": "36211",
+                        "BankCode": null,
+                        "BankName": "BANKISLAMI PAKISTAN",
+                        "BankBranchName": null,
+                        "BankBranchNo": null,
+                        "BankBranchCity": null,
+                        "BankBranchAddress": null
+                    },
+                    "PaymentInstruction": null
+                }
+            },
+            {
+                "Ria": {
+                    "ProductID": "111",
+                    "ProductItemID": null
+                },
+                "Transaction": {
+                    "OrderStatus": "Posted",
+                    "OrderDate": "20260303",
+                    "OrderTime": "222531",
+                    "OrderNo": "MV12116610655",
+                    "PIN": "12030526797",
+                    "CountryFrom": "MV",
+                    "CountryTo": "PK",
+                    "DeliveryMethod": "2",
+                    "TransferReasonID": null,
+                    "TransferReason": null,
+                    "PaymentReferenceNumber": null,
+                    "CustPaymentMethodID": "10",
+                    "CustPaymentMethod": "Cash"
+                },
+                "Quotation": {
+                    "PaymentCurrency": "PKR",
+                    "PaymentAmount": "827.26",
+                    "CommissionCurrency": "PKR",
+                    "CommissionAmount": "100.00",
+                    "CustChargeCurrency": "USD",
+                    "CustChargeAmount": "5.00",
+                    "BeneCurrency": "PKR",
+                    "BeneAmount": "827.26"
+                },
+                "Customer": {
+                    "RiaInformation": {
+                        "CustID": "58571420",
+                        "CustTypeID": "10"
+                    },
+                    "PersonalInformation": {
+                        "CustFirstName": "Dawood",
+                        "CustMiddleName": null,
+                        "CustLastName": "Ibarhim",
+                        "CustLastName2": "Ibarhim",
+                        "CustCountryOfBirth": null,
+                        "CustNationality": "IN",
+                        "CustDateOfBirth": "19551226",
+                        "CustOccupation": null,
+                        "CustSourceOfFunds": null,
+                        "CustBeneRelationship": null
+                    },
+                    "IdentityDocument": {
+                        "CustID1Type": null,
+                        "CustID1No": "1288702155",
+                        "CustID1IssuedBy": "Government",
+                        "CustID1IssuedByState": null,
+                        "CustID1IssuedByCountry": "IN",
+                        "CustID1IssuedDate": "20191226",
+                        "CustID1ExpirationDate": "20301226"
+                    },
+                    "ContactDetails": {
+                        "CustPhoneCountryCode": "960",
+                        "CustPhoneNo": "960- 777777512",
+                        "CustCellNo": null
+                    }
+                },
+                "SendingPartner": {
+                    "SendingCorrespBranchNo": "001",
+                    "SendingCorrespID": "99417711",
+                    "SendingCorrespName": "NBL Money Transfer (Maldives) Private Limited",
+                    "SendingCorrespSequenceID": "1760"
+                },
+                "Beneficiary": {
+                    "RiaInformation": {
+                        "RiaBeneID": "75834856",
+                        "BeneTypeID": "10",
+                        "BeneQuestion": null,
+                        "BeneAnswer": null
+                    },
+                    "PersonalInformation": {
+                        "BeneFirstName": "Dawood",
+                        "BeneMiddleName": null,
+                        "BeneLastName": "Ibarhim",
+                        "BeneLastName2": "Ibarhim",
+                        "BeneNationality": "PK",
+                        "BeneDateOfBirth": "19860201",
+                        "BeneFatherName": null,
+                        "BeneMotherName": null
+                    },
+                    "IdentityDocument": {
+                        "BeneIDNo": "44206-0419807-4",
+                        "BeneIDType": "CNIC"
+                    },
+                    "Residence": {
+                        "BeneAddress": "H NO 313 JOHAR ABAD KHI",
+                        "BeneCity": "Bazar",
+                        "BeneState": "SD",
+                        "BeneZipCode": null,
+                        "BeneCountry": "PK"
+                    },
+                    "ContactDetails": {
+                        "BenePhoneNo": "880- 03153299796",
+                        "BeneCellNo": null,
+                        "BeneEmailAddress": null,
+                        "BeneMessage": null
+                    },
+                    "BankAccount": {
+                        "BankAccountCountry": "PK",
+                        "BankAccountType": null,
+                        "BankAccountNo": "PK40HABB0023797000765003",
+                        "Valuetype": "Same Day",
+                        "BankRoutingCode": null,
+                        "BankRoutingType": null,
+                        "BIC_SWIFT": null,
+                        "UnitaryType": "IBAN"
+                    }
+                },
+                "PayoutPartner": {
+                    "PayingCorrespName": "Bank Deposit to Bankislami",
+                    "PayingCorrespSequenceID": "115",
+                    "PayingCorrespID": "48304311",
+                    "PayingCorrespLocID": "000",
+                    "BankDeposit": {
+                        "BankID": "36211",
+                        "BankCode": null,
+                        "BankName": "BANKISLAMI PAKISTAN",
+                        "BankBranchName": null,
+                        "BankBranchNo": null,
+                        "BankBranchCity": null,
+                        "BankBranchAddress": null
+                    },
+                    "PaymentInstruction": null
+                }
+            },
+            {
+                "Ria": {
+                    "ProductID": "111",
+                    "ProductItemID": null
+                },
+                "Transaction": {
+                    "OrderStatus": "Posted",
+                    "OrderDate": "20260303",
+                    "OrderTime": "222818",
+                    "OrderNo": "MV12116610755",
+                    "PIN": "12020938096",
+                    "CountryFrom": "MV",
+                    "CountryTo": "PK",
+                    "DeliveryMethod": "2",
+                    "TransferReasonID": null,
+                    "TransferReason": null,
+                    "PaymentReferenceNumber": null,
+                    "CustPaymentMethodID": "10",
+                    "CustPaymentMethod": "Cash"
+                },
+                "Quotation": {
+                    "PaymentCurrency": "PKR",
+                    "PaymentAmount": "1103.02",
+                    "CommissionCurrency": "PKR",
+                    "CommissionAmount": "100.00",
+                    "CustChargeCurrency": "USD",
+                    "CustChargeAmount": "5.00",
+                    "BeneCurrency": "PKR",
+                    "BeneAmount": "1103.02"
+                },
+                "Customer": {
+                    "RiaInformation": {
+                        "CustID": "7536041",
+                        "CustTypeID": "10"
+                    },
+                    "PersonalInformation": {
+                        "CustFirstName": "Kalamin",
+                        "CustMiddleName": null,
+                        "CustLastName": "Jalno",
+                        "CustLastName2": null,
+                        "CustCountryOfBirth": null,
+                        "CustNationality": "MV",
+                        "CustDateOfBirth": "19910323",
+                        "CustOccupationID": "25",
+                        "CustOccupation": "Design and Cartography",
+                        "CustSourceOfFunds": null,
+                        "CustBeneRelationship": null
+                    },
+                    "IdentityDocument": {
+                        "CustID1Type": "Non Thai Identification Card",
+                        "CustID1No": "1412414141",
+                        "CustID1IssuedBy": "TH",
+                        "CustID1IssuedByState": null,
+                        "CustID1IssuedByCountry": "TH",
+                        "CustID1IssuedDate": "20260101",
+                        "CustID1ExpirationDate": "20270101"
+                    }
+                },
+                "SendingPartner": {
+                    "SendingCorrespBranchNo": "001",
+                    "SendingCorrespID": "99417711",
+                    "SendingCorrespName": "NBL Money Transfer (Maldives) Private Limited",
+                    "SendingCorrespSequenceID": "1761"
+                },
+                "Beneficiary": {
+                    "RiaInformation": {
+                        "RiaBeneID": "75834956",
+                        "BeneTypeID": "10",
+                        "BeneQuestion": null,
+                        "BeneAnswer": null
+                    },
+                    "PersonalInformation": {
+                        "BeneFirstName": "Sarah Vanessa",
+                        "BeneMiddleName": null,
+                        "BeneLastName": "Bagon",
+                        "BeneLastName2": null,
+                        "BeneNationality": "PH",
+                        "BeneDateOfBirth": "19930519",
+                        "BeneFatherName": null,
+                        "BeneMotherName": null
+                    },
+                    "IdentityDocument": {
+                        "BeneIDNo": null,
+                        "BeneIDType": null
+                    },
+                    "Residence": {
+                        "BeneAddress": null,
+                        "BeneCity": "Bazar",
+                        "BeneState": "JK",
+                        "BeneZipCode": null,
+                        "BeneCountry": "PK"
+                    },
+                    "ContactDetails": {
+                        "BenePhoneNo": "94- 091736363",
+                        "BeneCellNo": null,
+                        "BeneEmailAddress": null,
+                        "BeneMessage": null
+                    },
+                    "BankAccount": {
+                        "BankAccountCountry": "PK",
+                        "BankAccountType": null,
+                        "BankAccountNo": "PK41JSBL9001000001173750",
+                        "Valuetype": "Same Day",
+                        "BankRoutingCode": null,
+                        "BankRoutingType": null,
+                        "BIC_SWIFT": null,
+                        "UnitaryType": "IBAN"
+                    }
+                },
+                "PayoutPartner": {
+                    "PayingCorrespName": "Bank Deposit to Bankislami",
+                    "PayingCorrespSequenceID": "116",
+                    "PayingCorrespID": "48304311",
+                    "PayingCorrespLocID": "000",
+                    "BankDeposit": {
+                        "BankID": "36211",
+                        "BankCode": null,
+                        "BankName": "BANKISLAMI PAKISTAN",
+                        "BankBranchName": null,
+                        "BankBranchNo": null,
+                        "BankBranchCity": null,
+                        "BankBranchAddress": null
+                    },
+                    "PaymentInstruction": null
+                }
+            },
+            {
+                "Ria": {
+                    "ProductID": "111",
+                    "ProductItemID": null
+                },
+                "Transaction": {
+                    "OrderStatus": "Posted",
+                    "OrderDate": "20260303",
+                    "OrderTime": "223058",
+                    "OrderNo": "MV12116611055",
+                    "PIN": "12050436132",
+                    "CountryFrom": "MV",
+                    "CountryTo": "PK",
+                    "DeliveryMethod": "2",
+                    "TransferReasonID": null,
+                    "TransferReason": null,
+                    "PaymentReferenceNumber": null,
+                    "CustPaymentMethodID": "10",
+                    "CustPaymentMethod": "Cash"
+                },
+                "Quotation": {
+                    "PaymentCurrency": "PKR",
+                    "PaymentAmount": "1378.77",
+                    "CommissionCurrency": "PKR",
+                    "CommissionAmount": "100.00",
+                    "CustChargeCurrency": "USD",
+                    "CustChargeAmount": "5.00",
+                    "BeneCurrency": "PKR",
+                    "BeneAmount": "1378.77"
+                },
+                "Customer": {
+                    "RiaInformation": {
+                        "CustID": "78773320",
+                        "CustTypeID": "10"
+                    },
+                    "PersonalInformation": {
+                        "CustFirstName": "Home",
+                        "CustMiddleName": null,
+                        "CustLastName": "US",
+                        "CustLastName2": null,
+                        "CustCountryOfBirth": null,
+                        "CustNationality": "MV",
+                        "CustDateOfBirth": "19910323",
+                        "CustOccupation": null,
+                        "CustSourceOfFunds": null,
+                        "CustBeneRelationship": null
+                    },
+                    "IdentityDocument": {
+                        "CustID1Type": "Driving License",
+                        "CustID1No": "142124241",
+                        "CustID1IssuedBy": "TH",
+                        "CustID1IssuedByState": null,
+                        "CustID1IssuedByCountry": "TH",
+                        "CustID1IssuedDate": "20260101",
+                        "CustID1ExpirationDate": "20270101"
+                    }
+                },
+                "SendingPartner": {
+                    "SendingCorrespBranchNo": "001",
+                    "SendingCorrespID": "99417711",
+                    "SendingCorrespName": "NBL Money Transfer (Maldives) Private Limited",
+                    "SendingCorrespSequenceID": "1762"
+                },
+                "Beneficiary": {
+                    "RiaInformation": {
+                        "RiaBeneID": "75835056",
+                        "BeneTypeID": "10",
+                        "BeneQuestion": null,
+                        "BeneAnswer": null
+                    },
+                    "PersonalInformation": {
+                        "BeneFirstName": null,
+                        "BeneMiddleName": null,
+                        "BeneLastName": null,
+                        "BeneLastName2": null,
+                        "BeneNationality": null,
+                        "BeneDateOfBirth": null,
+                        "BeneFatherName": null,
+                        "BeneMotherName": null
+                    },
+                    "IdentityDocument": {
+                        "BeneIDNo": null,
+                        "BeneIDType": null
+                    },
+                    "Residence": {
+                        "BeneAddress": null,
+                        "BeneCity": "Biga Bazar",
+                        "BeneState": "JK",
+                        "BeneZipCode": null,
+                        "BeneCountry": "PK"
+                    },
+                    "BankAccount": {
+                        "BankAccountCountry": "PK",
+                        "BankAccountType": null,
+                        "BankAccountNo": "pk35mucb1471110661004047",
+                        "Valuetype": "Same Day",
+                        "BankRoutingCode": null,
+                        "BankRoutingType": null,
+                        "BIC_SWIFT": null,
+                        "UnitaryType": "IBAN"
+                    }
+                },
+                "PayoutPartner": {
+                    "PayingCorrespName": "Bank Deposit to Bankislami",
+                    "PayingCorrespSequenceID": "117",
+                    "PayingCorrespID": "48304311",
+                    "PayingCorrespLocID": "000",
+                    "BankDeposit": {
+                        "BankID": "36211",
+                        "BankCode": null,
+                        "BankName": "BANKISLAMI PAKISTAN",
+                        "BankBranchName": null,
+                        "BankBranchNo": null,
+                        "BankBranchCity": null,
+                        "BankBranchAddress": null
+                    },
+                    "PaymentInstruction": null
+                }
+            },
+            {
+                "Ria": {
+                    "ProductID": "111",
+                    "ProductItemID": null
+                },
+                "Transaction": {
+                    "OrderStatus": "Posted",
+                    "OrderDate": "20260407",
+                    "OrderTime": "015744",
+                    "OrderNo": "MV12122310855",
+                    "PIN": "12050501442",
+                    "CountryFrom": "MV",
+                    "CountryTo": "PK",
+                    "DeliveryMethod": "2",
+                    "TransferReasonID": null,
+                    "TransferReason": null,
+                    "PaymentReferenceNumber": null,
+                    "CustPaymentMethodID": "10",
+                    "CustPaymentMethod": "Cash"
+                },
+                "Quotation": {
+                    "PaymentCurrency": "PKR",
+                    "PaymentAmount": "275.36",
+                    "CommissionCurrency": "PKR",
+                    "CommissionAmount": "100.00",
+                    "CustChargeCurrency": "USD",
+                    "CustChargeAmount": "10.00",
+                    "BeneCurrency": "PKR",
+                    "BeneAmount": "275.36"
+                },
+                "Customer": {
+                    "RiaInformation": {
+                        "CustID": "134065220",
+                        "CustTypeID": "10"
+                    },
+                    "PersonalInformation": {
+                        "CustFirstName": "Satazilan",
+                        "CustMiddleName": null,
+                        "CustLastName": "Imran",
+                        "CustLastName2": null,
+                        "CustCountryOfBirth": null,
+                        "CustNationality": "AR",
+                        "CustDateOfBirth": "20000501",
+                        "CustOccupation": null,
+                        "CustSourceOfFunds": null,
+                        "CustBeneRelationship": null
+                    },
+                    "IdentityDocument": {
+                        "CustID1Type": "Non Thai Identification Card",
+                        "CustID1No": "14211241141241",
+                        "CustID1IssuedBy": "TH",
+                        "CustID1IssuedByState": null,
+                        "CustID1IssuedByCountry": "TH",
+                        "CustID1IssuedDate": "20260101",
+                        "CustID1ExpirationDate": "20270101"
+                    }
+                },
+                "SendingPartner": {
+                    "SendingCorrespBranchNo": "001",
+                    "SendingCorrespID": "99417711",
+                    "SendingCorrespName": "NBL Money Transfer (Maldives) Private Limited",
+                    "SendingCorrespSequenceID": "1790"
+                },
+                "Beneficiary": {
+                    "RiaInformation": {
+                        "RiaBeneID": "82436556",
+                        "BeneTypeID": "10",
+                        "BeneQuestion": null,
+                        "BeneAnswer": null
+                    },
+                    "PersonalInformation": {
+                        "BeneFirstName": "Ronald",
+                        "BeneMiddleName": null,
+                        "BeneLastName": "Araujo",
+                        "BeneLastName2": null,
+                        "BeneNationality": null,
+                        "BeneDateOfBirth": null,
+                        "BeneFatherName": null,
+                        "BeneMotherName": null
+                    },
+                    "IdentityDocument": {
+                        "BeneIDNo": null,
+                        "BeneIDType": null
+                    },
+                    "Residence": {
+                        "BeneAddress": null,
+                        "BeneCity": "Bazar",
+                        "BeneState": "JK",
+                        "BeneZipCode": null,
+                        "BeneCountry": "PK"
+                    },
+                    "BankAccount": {
+                        "BankAccountCountry": "PK",
+                        "BankAccountType": null,
+                        "BankAccountNo": "PK43JSBL9235000001962749",
+                        "Valuetype": "Same Day",
+                        "BankRoutingCode": null,
+                        "BankRoutingType": null,
+                        "BIC_SWIFT": null,
+                        "UnitaryType": "IBAN"
+                    }
+                },
+                "PayoutPartner": {
+                    "PayingCorrespName": "Bank Deposit to Bankislami",
+                    "PayingCorrespSequenceID": "118",
+                    "PayingCorrespID": "48304311",
+                    "PayingCorrespLocID": "000",
+                    "BankDeposit": {
+                        "BankID": "36211",
+                        "BankCode": null,
+                        "BankName": "BANKISLAMI PAKISTAN",
+                        "BankBranchName": null,
+                        "BankBranchNo": null,
+                        "BankBranchCity": null,
+                        "BankBranchAddress": null
+                    },
+                    "PaymentInstruction": null
+                }
+            }
+        ]
+    }
+}
+
+curl --location 'https://mt-staging.dandelionpayments.com/PayOrders/Orders/Downloadable/Status' \
+--header 'ria-CallerCorrelationId: 123456701' \
+--header 'Ocp-Apim-Subscription-Key: 8df13df1d94a41cbb470c54540e1fffd' \
+--header 'ria-CallerCorrelationId: 123456789' \
+--header 'Accept-Language: en-US' \
+--header 'Host: mt-staging.dandelionpayments.com' \
+--header 'ria-CallDateTimeLocal: 20251029145530' \
+--header 'ria-AgentId: 48304311' \
+--header 'Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6IkJhbmtpc2xhbWkgUGFraXN0YW4gTGltaXRlZCAiLCJGdWxsTmFtZSI6IkJhbmtpc2xhbWkgUGFraXN0YW4gTGltaXRlZCAiLCJVc2VySWQiOiI0ODMwNDMxMSIsIkFnZW50SWQiOiI0ODMwNDMxMSIsIkNvdW50cnlDb2RlIjoiUEsiLCJUeXBlIjoiQWNjZXNzIiwibmJmIjoxNzc1NTU2MTE4LCJleHAiOjE3NzU1NTk3MTgsImlhdCI6MTc3NTU1NjExOCwiaXNzIjoiaHR0cDovL2RldmNvcmVhcGkucmlhZGV2LmxvY2FsL0F1dGgifQ.4e1LwRPwsM8X4CuS0PjCdYDgDygDPW9DnC6XY3oPYC4' \
+--header 'Content-Type: application/json' \
+--data '
+{
+ "OrderStatus": "RECEIVED",
+ "PCOrderNo": "MV12116604655",
+ "SCOrderNo": "MV12116604655",
+ "StatusDate": "20260407",
+ "StatusTime": "133500"
+ }'
+ 
+ 
+ curl --location 'https://mt-staging.dandelionpayments.com/PayOrders/Orders/Downloadable/Status' \
+--header 'ria-CallerCorrelationId: 123456701' \
+--header 'Ocp-Apim-Subscription-Key: 8df13df1d94a41cbb470c54540e1fffd' \
+--header 'ria-CallerCorrelationId: 123456789' \
+--header 'Accept-Language: en-US' \
+--header 'Host: mt-staging.dandelionpayments.com' \
+--header 'ria-CallDateTimeLocal: 20251029145530' \
+--header 'ria-AgentId: 48304311' \
+--header 'Authorization: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6IkJhbmtpc2xhbWkgUGFraXN0YW4gTGltaXRlZCAiLCJGdWxsTmFtZSI6IkJhbmtpc2xhbWkgUGFraXN0YW4gTGltaXRlZCAiLCJVc2VySWQiOiI0ODMwNDMxMSIsIkFnZW50SWQiOiI0ODMwNDMxMSIsIkNvdW50cnlDb2RlIjoiUEsiLCJUeXBlIjoiQWNjZXNzIiwibmJmIjoxNzc1NTU2MTE4LCJleHAiOjE3NzU1NTk3MTgsImlhdCI6MTc3NTU1NjExOCwiaXNzIjoiaHR0cDovL2RldmNvcmVhcGkucmlhZGV2LmxvY2FsL0F1dGgifQ.4e1LwRPwsM8X4CuS0PjCdYDgDygDPW9DnC6XY3oPYC4' \
+--header 'Content-Type: application/json' \
+--data '
+{
+ "OrderStatus": "PAID",
+ "PCOrderNo": "MV12116604655",
+ "SCOrderNo": "MV12116604655",
+ "StatusDate": "20260407",
+ "StatusTime": "133500"
+ }'
+ 
+ 
+ 
+ 
