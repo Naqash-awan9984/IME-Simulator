@@ -36,6 +36,7 @@ Optional environment variables:
 - `RIA_SIM_DOWNLOAD_DELAY_MS` overrides config `download_delay_ms`
 - `RIA_SIM_STATUS_DELAY_MS` overrides config `status_delay_ms`
 - `IME_SIM_CONFIRM_API_FAILED` overrides config `confirm_api_failed`
+- `IME_SIM_USE_CANCEL_RESPONSE_IMD_ACCOUNT` overrides config `use_cancel_response_imd_account`
 - `RIA_SIM_LOG_DIR` overrides config `log_dir`
 - `RIA_SIM_TOKEN_SIGNING_KEY` overrides config `token_signing_key`
 - `RIA_SIM_LAST_ORDER_NO` overrides config `last_order_no`
@@ -51,6 +52,7 @@ Default config file:
   "download_delay_ms": 0,
   "status_delay_ms": 0,
   "confirm_api_failed": false,
+  "use_cancel_response_imd_account": false,
   "log_dir": "logs",
   "token_signing_key": "",
   "last_order_no": "",
