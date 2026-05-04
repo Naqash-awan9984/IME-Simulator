@@ -43,6 +43,7 @@ DEFAULT_SETTINGS = {
     "download_delay_ms": 0,
     "status_delay_ms": 0,
     "confirm_api_failed": False,
+    "use_cancel_response_imd_account": False,
     "log_dir": "logs",
     "token_signing_key": "",
     "last_order_no": "",
@@ -90,6 +91,13 @@ BENEFICIARY_ACCOUNT_IMD_SEQUENCE = [
     {"account_no": "PK86HUGO0000004026684793", "imd": "998890"},
     {"account_no": "PK54BKIP0100639357100201", "imd": "639357"},
     {"account_no": "PK04BKIP0102700659510201", "imd": "639357"},
+]
+
+CANCEL_RESPONSE_ACCOUNT_IMD_SEQUENCE = [
+    {"account_no": "287160686", "imd": "627271"},
+    {"account_no": "PK95ABPA0010089268370010", "imd": "589430"},
+    {"account_no": "9930177140101693", "imd": "627408"},
+    {"account_no": "03004787587", "imd": "639390"},
 ]
 
 
@@ -172,6 +180,12 @@ MAX_NON_EMPTY_DOWNLOAD_CALLS = max(0, get_int_setting(SETTINGS, "max_non_empty_d
 DOWNLOAD_DELAY_MS = max(0, get_int_setting(SETTINGS, "download_delay_ms", "IME_SIM_DOWNLOAD_DELAY_MS", 0))
 STATUS_DELAY_MS = max(0, get_int_setting(SETTINGS, "status_delay_ms", "IME_SIM_STATUS_DELAY_MS", 0))
 CONFIRM_API_FAILED = get_bool_setting(SETTINGS, "confirm_api_failed", "IME_SIM_CONFIRM_API_FAILED", False)
+CANCEL_RESPONSE_USE_CUSTOM_IMD_ACCOUNT = get_bool_setting(
+    SETTINGS,
+    "use_cancel_response_imd_account",
+    "IME_SIM_USE_CANCEL_RESPONSE_IMD_ACCOUNT",
+    False,
+)
 SERVER_PORT = max(1, get_int_setting(SETTINGS, "port", "IME_SIM_PORT", DEFAULT_PORT))
 LOG_DIR_SETTING = os.getenv("IME_SIM_LOG_DIR", str(SETTINGS.get("log_dir", "logs")))
 LOG_BASE_DIR = LOG_DIR_SETTING if os.path.isabs(LOG_DIR_SETTING) else os.path.join(BASE_DIR, LOG_DIR_SETTING)
@@ -453,8 +467,21 @@ def beneficiary_account_imd_for_serial(serial: int) -> Dict[str, str]:
     return BENEFICIARY_ACCOUNT_IMD_SEQUENCE[sequence_index]
 
 
+def cancel_response_account_imd_for_serial(serial: int) -> Dict[str, str]:
+    if serial <= 0:
+        return CANCEL_RESPONSE_ACCOUNT_IMD_SEQUENCE[0]
+    sequence_index = (serial - 1) % len(CANCEL_RESPONSE_ACCOUNT_IMD_SEQUENCE)
+    return CANCEL_RESPONSE_ACCOUNT_IMD_SEQUENCE[sequence_index]
+
+
+def downloadable_account_imd_for_serial(serial: int) -> Dict[str, str]:
+    if CANCEL_RESPONSE_USE_CUSTOM_IMD_ACCOUNT:
+        return cancel_response_account_imd_for_serial(serial)
+    return beneficiary_account_imd_for_serial(serial)
+
+
 def build_sequence_bank_order(serial: int) -> Dict[str, Any]:
-    sequence_item = beneficiary_account_imd_for_serial(serial)
+    sequence_item = downloadable_account_imd_for_serial(serial)
     order_no = f"MV{12100000000 + serial:011d}"
     pin = build_unique_pin(serial)
     amount = random_amount(250, 25000)
@@ -1416,6 +1443,7 @@ def main() -> None:
     print(f"Download delay ms: {DOWNLOAD_DELAY_MS}")
     print(f"Status delay ms: {STATUS_DELAY_MS}")
     print(f"Confirm API forced failure: {CONFIRM_API_FAILED}")
+    print(f"Use custom cancel response IMD/account: {CANCEL_RESPONSE_USE_CUSTOM_IMD_ACCOUNT}")
     LOGGER.info("simulator-start listening_url=http://127.0.0.1:%s", port)
     LOGGER.info("simulator-start mode=dynamic-download-generation")
     LOGGER.info("simulator-start config_file=%s", CONFIG_FILE_PATH)
@@ -1427,6 +1455,7 @@ def main() -> None:
     LOGGER.info("simulator-start download_delay_ms=%s", DOWNLOAD_DELAY_MS)
     LOGGER.info("simulator-start status_delay_ms=%s", STATUS_DELAY_MS)
     LOGGER.info("simulator-start confirm_api_failed=%s", CONFIRM_API_FAILED)
+    LOGGER.info("simulator-start use_custom_cancel_response_imd_account=%s", CANCEL_RESPONSE_USE_CUSTOM_IMD_ACCOUNT)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

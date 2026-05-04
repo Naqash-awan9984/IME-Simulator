@@ -5,6 +5,7 @@
   "download_delay_ms": 0,
   "status_delay_ms": 0,
   "confirm_api_failed": false,
+  "use_cancel_response_imd_account": false,
   "log_dir": "logs",
   "token_signing_key": "",
   "last_order_no": "MY12000100650",
