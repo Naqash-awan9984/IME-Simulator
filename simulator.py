@@ -6,6 +6,7 @@ import json
 import logging
 import os
 import random
+import re
 import secrets
 import threading
 import time
@@ -1266,7 +1267,17 @@ class ImeSimulatorHandler(BaseHTTPRequestHandler):
         for field in ("RejectCode", "ReasonCode", "Reason"):
             value = payload.get(field)
             if value is not None:
-                return str(value).strip()
+                raw_value = str(value).strip()
+                if not raw_value:
+                    continue
+
+                # Accept payloads like "1020 - some description" and normalize to "1020".
+                if raw_value.isdigit():
+                    return raw_value
+                matched = re.match(r"^(\d{4})\b", raw_value)
+                if matched:
+                    return matched.group(1)
+                return raw_value
         return None
 
     def validate_status_transition(self, current_status: str, next_status: str) -> Optional[str]:
